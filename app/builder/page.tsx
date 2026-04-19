@@ -5,9 +5,9 @@ import { useState } from "react";
 export default function BuilderPage() {
   const [jobDescription, setJobDescription] = useState("");
   const [experience, setExperience] = useState("");
-  const [resume, setResume] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [pdfUrl, setPdfUrl] = useState("");
 
   async function generateResume() {
     if (!jobDescription || !experience) {
@@ -17,32 +17,31 @@ export default function BuilderPage() {
 
     setError("");
     setLoading(true);
-    setResume("");
-
+    setPdfUrl("");
     try {
-      const res = await fetch("/api/generate-resume", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          jobDescription,
-          experience,
-        }),
-      });
+        const res = await fetch("/api/generate-resume", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ jobDescription, experience }),
+        });
 
-      const { html, filename } = await res.json();
-      const blob = new Blob([html], { type: "text/html" });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      if (!res.ok) {
-        throw new Error(html?.error || "Failed to generate resume");
-      }
+        if (!res.ok) {
+        const errorText = await res.text();
+        throw new Error(errorText || "Failed to generate PDF");
+        }
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
 
-      setResume(html);
+        setPdfUrl(url);
+
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -102,29 +101,30 @@ export default function BuilderPage() {
             {loading ? "Generating..." : "Generate Resume"}
           </button>
         </div>
-
         {/* OUTPUT PANEL */}
-        <div className="bg-white border rounded-2xl p-6 shadow-sm">
+        <div className="bg-white border rounded-2xl p-6 shadow-sm overflow-hidden">
           <h2 className="font-semibold text-lg mb-4">AI Output</h2>
 
-          {!resume && !loading && (
-            <p className="text-gray-500 text-sm">
-              Your generated resume will appear here.
-            </p>
-          )}
-
           {loading && (
-            <div className="space-y-2 animate-pulse">
-              <div className="h-3 bg-gray-200 rounded w-3/4" />
-              <div className="h-3 bg-gray-200 rounded w-1/2" />
-              <div className="h-3 bg-gray-200 rounded w-5/6" />
-            </div>
+             <div className="space-y-4 animate-pulse">
+                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                <div className="h-[400px] bg-gray-100 rounded"></div>
+             </div>
           )}
 
-          {resume && (
-            <pre className="whitespace-pre-wrap text-sm text-gray-800 leading-relaxed">
-              {resume}
-            </pre>
+          {!pdfUrl && !loading && (
+            <p className="text-gray-500 text-sm">Your generated resume will appear here.</p>
+          )}
+
+          {pdfUrl && (
+            <div className="flex flex-col h-full">
+              <p className="text-green-600 text-sm font-medium mb-2">✓ Resume Ready & Downloaded!</p>
+              <iframe 
+                src={pdfUrl} 
+                className="w-full flex-grow border rounded-lg min-h-[500px]" 
+                title="Resume Preview"
+              />
+            </div>
           )}
         </div>
       </div>
