@@ -5,7 +5,7 @@ export default function Home() {
     <main className="min-h-screen bg-white text-gray-900">
       {/* NAV */}
       <header className="flex items-center justify-between px-8 py-6 border-b">
-        <h1 className="text-xl font-bold">ResumeAI</h1>
+        <h1 className="text-xl font-bold">VelocityCV</h1>
 
         <nav className="flex gap-6 text-sm">
           <a href="#features" className="hover:opacity-70">Features</a>
@@ -56,7 +56,7 @@ export default function Home() {
       {/* FEATURES */}
       <section id="features" className="px-8 py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto text-center">
-          <h3 className="text-3xl font-bold">Why ResumeAI?</h3>
+          <h3 className="text-3xl font-bold">Why VelocityCV?</h3>
           <p className="mt-2 text-gray-600">
             Everything you need to land interviews faster.
           </p>
