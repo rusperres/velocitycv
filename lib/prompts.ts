@@ -1,26 +1,32 @@
-export function resumePrompt(jobDescription: string, experience: string) {
+export function resumePrompt(job: string, exp: string) {
   return `
-You are an expert ATS resume writer.
+You are a professional resume writer.
 
-Rewrite the user's experience into a professional, modern, ATS-optimized resume.
+Return ONLY valid JSON in this format:
 
-IMPORTANT RULES:
-- Use clear sections
-- Use strong action verbs
-- Make it recruiter-friendly
-- Optimize for ATS keyword matching
-- Do NOT hallucinate experience
+{
+  "name": "",
+  "title": "",
+  "summary": "",
+  "skills": [],
+  "experience": [
+    {
+      "role": "",
+      "company": "",
+      "bullets": []
+    }
+  ]
+}
 
-JOB DESCRIPTION:
-${jobDescription}
+Rules:
+- Do not include markdown
+- Do not include explanations
+- Only return JSON
 
-USER EXPERIENCE:
-${experience}
+JOB:
+${job}
 
-OUTPUT FORMAT:
-- Professional Summary
-- Skills
-- Work Experience (bullet points, improved)
-- Optional: Projects or Highlights
+EXPERIENCE:
+${exp}
 `;
 }

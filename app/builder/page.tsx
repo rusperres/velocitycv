@@ -31,13 +31,18 @@ export default function BuilderPage() {
         }),
       });
 
-      const data = await res.json();
-
+      const { html, filename } = await res.json();
+      const blob = new Blob([html], { type: "text/html" });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
       if (!res.ok) {
-        throw new Error(data?.error || "Failed to generate resume");
+        throw new Error(html?.error || "Failed to generate resume");
       }
 
-      setResume(data.resume);
+      setResume(html);
     } catch (err: any) {
       setError(err.message);
     } finally {
