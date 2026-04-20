@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Hero from "@/components/landing/Hero";
 import Features from "@/components/landing/Features";
+import CTA from "@/components/landing/CTA";
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
@@ -21,22 +22,7 @@ export default function Home() {
 
       <Features />
 
-      {/* DEMO CTA */}
-      <section className="px-8 py-24 text-center">
-        <h3 className="text-3xl font-bold">
-          Let AI write your next resume
-        </h3>
-        <p className="mt-3 text-gray-600">
-          No formatting. No stress. Just results.
-        </p>
-
-        <Link
-          href="/builder"
-          className="inline-block mt-8 px-8 py-3 bg-black text-white rounded-xl"
-        >
-          Try Resume Builder
-        </Link>
-      </section>
+      <CTA />
 
       {/* PRICING */}
       <section id="pricing" className="px-8 py-20 bg-gray-50">
