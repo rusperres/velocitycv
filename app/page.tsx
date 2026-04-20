@@ -19,13 +19,21 @@ export default function Home() {
         </nav>
       </header>
 
+      {/* HERO */}
       <Hero />
 
-      <Features />
+      {/* FEATURES (add spacing wrapper) */}
+      <div className="bg-gray-50">
+        <Features />
+      </div>
 
+      {/* CTA */}
       <CTA />
 
-      <Pricing />
+      {/* PRICING (alternate background for contrast) */}
+      <div className="bg-gray-50">
+        <Pricing />
+      </div>
 
       {/* FOOTER */}
       <footer className="px-8 py-10 text-center text-sm text-gray-500 border-t">
