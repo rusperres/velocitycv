@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroPreview from "./HeroPreview";
 
 export default function Hero() {
   return (
@@ -28,16 +29,7 @@ export default function Hero() {
         </a>
       </div>
 
-      {/* Mock preview */}
-      <div className="mt-16 border rounded-2xl p-6 bg-gray-50 text-left shadow-sm">
-        <p className="text-sm text-gray-500">Preview</p>
-
-        <div className="mt-4 space-y-2">
-          <div className="h-3 bg-gray-300 w-2/3 rounded" />
-          <div className="h-3 bg-gray-300 w-1/2 rounded" />
-          <div className="h-3 bg-gray-300 w-3/4 rounded" />
-        </div>
-      </div>
+      <HeroPreview />
     </section>
   );
 }
