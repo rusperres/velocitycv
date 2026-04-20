@@ -1,3 +1,5 @@
+import Button from "../ui/Button";
+
 type Props = {
   loading: boolean;
   onClick: () => void;
@@ -5,12 +7,12 @@ type Props = {
 
 export default function GenerateButton({ loading, onClick }: Props) {
   return (
-    <button
+    <Button
       onClick={onClick}
       disabled={loading}
       className="w-full bg-black text-white py-3 rounded-xl hover:opacity-90 disabled:opacity-50"
     >
       {loading ? "Generating..." : "Generate Resume"}
-    </button>
+    </Button>
   );
 }
