@@ -6,8 +6,17 @@ import { headers } from "next/headers";
 
 export async function POST(req: Request) {
   try {
-    const { jobDescription, experience } = await req.json();
-
+    const {
+      jobDescription,
+      experience,
+      name,
+      title,
+      email,
+      phone,
+      location,
+      education,
+      projects
+    } = await req.json();
     if (!jobDescription || !experience) {
       return Response.json(
         { error: "Missing job description or experience" },
@@ -24,8 +33,17 @@ export async function POST(req: Request) {
     });
 
     // Build prompt
-    const prompt = resumePrompt(jobDescription, experience);
-
+    const prompt = resumePrompt({
+      jobDescription,
+      experience,
+      name,
+      title,
+      email,
+      phone,
+      location,
+      education,
+      projects
+    });
     // Call Gemini
     const result = await model.generateContent(prompt);
     const text = await result.response.text();
@@ -35,27 +53,102 @@ export async function POST(req: Request) {
         ? data.skills.join(", ")
         : data.skills;
     const resumeHTML = `
-        <html>
-        <body style="font-family: Arial; padding: 40px; line-height: 1.6;">
-          <h1 style="margin-bottom: 0;">${data.name}</h1>
-          <p style="color: gray; margin-top: 0;">${data.title}</p>
-          <hr />
-          <h3>Summary</h3>
-          <p>${data.summary}</p>
-          <h3>Skills</h3>
-          <p>${skills}</p>
-          <h3>Experience</h3>
-          ${data.experience.map((exp: any) => `
-            <div style="margin-bottom: 15px;">
+    <html>
+      <head>
+        <style>
+          body {
+            font-family: Arial;
+            padding: 24px;
+            line-height: 1.3;
+            font-size: 11px;
+          }
+
+          h1 {
+            font-size: 20px;
+            margin: 0;
+          }
+
+          h3 {
+            font-size: 12px;
+            margin: 10px 0 4px 0;
+          }
+
+          p {
+            margin: 2px 0;
+          }
+
+          ul {
+            margin: 4px 0 8px 18px;
+            padding: 0;
+          }
+
+          li {
+            margin-bottom: 2px;
+          }
+
+          div {
+            margin-bottom: 8px;
+          }
+
+          hr {
+            margin: 8px 0;
+          }
+
+          * {
+            page-break-inside: avoid;
+          }
+        </style>
+      </head>
+
+      <body>
+        <h1 style="margin-bottom: 0;">${name || data.name}</h1>
+        <p style="color: gray; margin-top: 0;">${title || data.title}</p>
+
+        <p style="margin-top: 5px; color: #555;">
+          ${email || data.contact?.email || ""}
+          ${phone ? " • " + phone : ""}
+          ${location ? " • " + location : ""}
+        </p>
+
+        <hr />
+
+        <h3>Summary</h3>
+        <p>${data.summary}</p>
+
+        <h3>Skills</h3>
+        <p>${skills}</p>
+
+        <h3>Experience</h3>
+        ${(Array.isArray(data.experience) ? data.experience : [])
+          .map((exp: any) => `
+            <div>
               <strong>${exp.role}</strong> at <em>${exp.company}</em>
-              <ul>${exp.bullets.map((b: string) => `<li>${b}</li>`).join("")}</ul>
+              <ul>
+                ${(Array.isArray(exp.bullets) ? exp.bullets : [])
+                  .map((b: string) => `<li>${b}</li>`)
+                  .join("")}
+              </ul>
             </div>
           `).join("")}
-        </body>
-      </html>
-    `;
 
-    const browser = await puppeteer.launch({
+        ${
+          education ? `
+          <h3>Education</h3>
+          <p>${education}</p>
+          ` : ""
+        }
+
+        ${
+          projects ? `
+          <h3>Projects</h3>
+          <p>${projects}</p>
+          ` : ""
+        }
+
+      </body>
+    </html>
+    `;
+        const browser = await puppeteer.launch({
       args: chromium.args,
       executablePath: await chromium.executablePath(),
       headless: true,

@@ -8,7 +8,13 @@ export default function BuilderPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [pdfUrl, setPdfUrl] = useState("");
-
+  const [name, setName] = useState("");
+  const [title, setTitle] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
+  const [education, setEducation] = useState("");
+  const [projects, setProjects] = useState("");
   async function generateResume() {
     if (!jobDescription || !experience) {
       setError("Please fill in both fields.");
@@ -24,8 +30,18 @@ export default function BuilderPage() {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ jobDescription, experience }),
-        });
+            body: JSON.stringify({
+              jobDescription,
+              experience,
+              name,
+              title,
+              email,
+              phone,
+              location,
+              education,
+              projects
+            })
+          });
 
         if (!res.ok) {
         const errorText = await res.text();
@@ -78,6 +94,54 @@ export default function BuilderPage() {
           </div>
 
           <div>
+            <input
+              placeholder="Full Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <input
+              placeholder="Job Title (e.g. Frontend Developer)"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <input
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <input
+              placeholder="Phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <input
+              placeholder="Location"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <textarea
+              placeholder="Education"
+              value={education}
+              onChange={(e) => setEducation(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
+
+            <textarea
+              placeholder="Projects (optional)"
+              value={projects}
+              onChange={(e) => setProjects(e.target.value)}
+              className="w-full border rounded-lg p-2"
+            />
             <label className="text-sm text-gray-600">
               Your Experience
             </label>
