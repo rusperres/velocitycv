@@ -5,6 +5,7 @@ import { Groq } from "groq-sdk";
 import { resumePrompt } from "@/lib/prompts";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
+import { getGeminiModel } from "@/lib/gemini";
 
 export async function POST(req: Request) {
   try {
@@ -41,10 +42,7 @@ export async function POST(req: Request) {
 
     let data;
     try {
-      const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
-      const model = genAI.getGenerativeModel({
-        model: "gemini-2.0-flash",
-      });
+        const model = getGeminiModel();
 
       const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
