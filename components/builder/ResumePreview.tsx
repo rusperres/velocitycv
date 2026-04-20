@@ -1,3 +1,5 @@
+import Card from "../ui/Card";
+
 type Props = {
   loading: boolean;
   pdfUrl: string;
@@ -5,7 +7,7 @@ type Props = {
 
 export default function ResumePreview({ loading, pdfUrl }: Props) {
   return (
-    <div className="bg-white border rounded-2xl p-6 shadow-sm overflow-hidden">
+    <Card className="overflow-hidden">
       <h2 className="font-semibold text-lg mb-4">AI Output</h2>
 
       {loading && (
@@ -34,6 +36,6 @@ export default function ResumePreview({ loading, pdfUrl }: Props) {
           />
         </div>
       )}
-    </div>
+    </Card>
   );
 }

@@ -1,3 +1,5 @@
+import Card from "../ui/Card";
+
 export default function Features() {
   const features = [
     {
@@ -25,13 +27,13 @@ export default function Features() {
 
         <div className="grid md:grid-cols-3 gap-6 mt-12">
           {features.map((f) => (
-            <div
+            <Card
               key={f.title}
-              className="p-6 bg-white border rounded-xl text-left"
+              className="text-left"
             >
               <h4 className="font-semibold">{f.title}</h4>
               <p className="text-sm text-gray-600 mt-2">{f.desc}</p>
-            </div>
+            </Card>
           ))}
         </div>
       </div>

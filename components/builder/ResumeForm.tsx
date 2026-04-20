@@ -3,6 +3,7 @@
 import Input from "../ui/Input";
 import GenerateButton from "./GenerateButton";
 import Textarea from "../ui/Textarea";
+import Card from "../ui/Card";
 
 type Props = {
   jobDescription: string;
@@ -54,7 +55,7 @@ export default function ResumeForm({
   onGenerate,
 }: Props) {
   return (
-    <div className="bg-white border rounded-2xl p-6 space-y-4 shadow-sm">
+    <Card className="space-y-4">
       <h2 className="font-semibold text-lg">Input</h2>
 
       {/* Job Description */}
@@ -129,6 +130,6 @@ export default function ResumeForm({
 
       {/* Generate Button */}
       <GenerateButton loading={loading} onClick={onGenerate} />
-    </div>
+    </Card>
   );
 }
