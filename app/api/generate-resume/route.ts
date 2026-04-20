@@ -6,6 +6,7 @@ import { resumePrompt } from "@/lib/prompts";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 import { getGeminiModel } from "@/lib/gemini";
+import { formatResume } from "@/lib/formatResume";
 
 export async function POST(req: Request) {
   try {
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
       });
 
       const text = completion.choices[0]?.message?.content || "{}";
-      data = JSON.parse(text);
+      data = formatResume(JSON.parse(text));
     }
 
     const skills = Array.isArray(data.skills)
