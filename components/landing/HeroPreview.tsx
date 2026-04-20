@@ -23,14 +23,12 @@ useEffect(() => {
     setStage(1);
 
     interval = setInterval(() => {
-      // ✅ HARD STOP CONDITION (correct boundary)
       if (i < content.summary.length) {
         setText(content.summary.slice(0, i + 1));
         i++;
       } else {
         clearInterval(interval);
 
-        // ensure final full text is set
         setText(content.summary);
 
         setTimeout(() => {

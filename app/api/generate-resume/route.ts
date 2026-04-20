@@ -43,7 +43,7 @@ export async function POST(req: Request) {
 
     let data;
     try {
-        const model = getGeminiModel();
+      const model = getGeminiModel();
 
       const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       data = JSON.parse(text);
     } catch (geminiError) {
       console.error("Gemini failed, falling back to Groq:", geminiError);
-      
+
       const groq = new Groq({ apiKey: process.env.GROQ_CLOUD_API_KEY });
       const completion = await groq.chat.completions.create({
         messages: [
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
       : (data.skills || "").split(",").map((s: string) => s.trim());
 
     // ----------------------------
-    // AUTO DENSITY CONTROL (IMPORTANT FIX)
+    // AUTO DENSITY CONTROL
     // ----------------------------
     const expCount = data.experience?.length || 0;
     const bulletCount =
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
     let sectionGap = 12;
 
     if (totalScore < 10) {
-      fontSize = 15; // make SMALL resumes fill page
+      fontSize = 15;
       lineHeight = 1.45;
       sectionGap = 16;
     } else if (totalScore < 18) {
@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     }
 
     // ----------------------------
-    // HTML (SINGLE COLUMN — FIXED)
+    // HTML
     // ----------------------------
     const resumeHTML = `
 <html>
@@ -204,8 +204,8 @@ export async function POST(req: Request) {
   <div class="section">
     <h3>Experience</h3>
     ${(Array.isArray(data.experience) ? data.experience : [])
-      .map(
-        (exp: any) => `
+        .map(
+          (exp: any) => `
         <div class="job">
           <strong>${exp.role}</strong> — ${exp.company}
           <ul>
@@ -215,31 +215,29 @@ export async function POST(req: Request) {
           </ul>
         </div>
       `
-      )
-      .join("")}
+        )
+        .join("")}
   </div>
 
-  ${
-    education
-      ? `
+  ${education
+        ? `
     <div class="section">
       <h3>Education</h3>
       <p>${education}</p>
     </div>
   `
-      : ""
-  }
+        : ""
+      }
 
-  ${
-    projects
-      ? `
+  ${projects
+        ? `
     <div class="section">
       <h3>Projects</h3>
       <p>${projects}</p>
     </div>
   `
-      : ""
-  }
+        : ""
+      }
 
 </body>
 </html>

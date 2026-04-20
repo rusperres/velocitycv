@@ -49,7 +49,6 @@ export function useResumeGenerator() {
       const blob = await res.blob();
       const url = window.URL.createObjectURL(blob);
 
-      // auto download
       const a = document.createElement("a");
       a.href = url;
       a.download = "resume.pdf";

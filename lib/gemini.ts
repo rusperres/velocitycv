@@ -8,9 +8,6 @@ if (!apiKey) {
 
 const genAI = new GoogleGenerativeAI(apiKey);
 
-/**
- * Returns a ready-to-use Gemini model instance
- */
 export function getGeminiModel() {
   return genAI.getGenerativeModel({
     model: "gemini-2.0-flash",

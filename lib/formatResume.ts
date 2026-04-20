@@ -13,9 +13,6 @@ type AnyResume = {
   projects?: any;
 };
 
-/**
- * Normalizes AI-generated resume output into a consistent structure
- */
 export function formatResume(data: AnyResume) {
   if (!data) return data;
 
