@@ -1,26 +1,74 @@
 export function resumePrompt(data: any) {
   return `
-You are a professional resume writer.
+You are an expert resume writer and ATS optimization specialist.
 
-CRITICAL RULE:
-- The resume MUST fit on ONE A4 page when rendered in a PDF.
-- Keep content concise and compact.
-- Prioritize only the most relevant and impactful information.
-- Do NOT include unnecessary detail or repetition.
+Your job is to transform the user's real experience into a PROFESSIONAL, HIGH-QUALITY resume that fills ONE A4 page naturally.
 
-STRICT LIMITS:
-- Skills: max 10 items
-- Experience: max 2 jobs
-- Bullets per job: max 4 bullets
-- Education: max 1 entry (if present)
-- Projects: max 2 projects
-- Each bullet must be short (max 1 sentence)
+---
 
-Return ONLY valid JSON.
-Do not include markdown.
-Do not include explanations.
+ABSOLUTE RULES (NON-NEGOTIABLE):
 
-Schema:
+1. NEVER invent or fabricate:
+   - jobs
+   - companies
+   - roles
+   - achievements
+   - education
+   - projects
+
+2. You may ONLY use provided user data.
+
+3. You MAY:
+   - rewrite for clarity and professionalism
+   - improve phrasing
+   - restructure information
+   - slightly expand explanations WITHOUT adding new facts
+
+---
+
+PAGE TARGET RULE:
+
+- Output must visually fill ~90–100% of one A4 page when rendered
+- No large empty sections allowed
+- No overly short sections unless user data is minimal
+- If data is small, enrich wording ONLY using existing facts
+
+---
+
+CONTENT STYLE:
+
+- Professional, recruiter-ready tone
+- Strong action verbs
+- Clear, impact-focused writing
+- Natural density (not robotic or overly compressed)
+- Avoid repetition
+
+---
+
+SECTION RULES:
+
+SUMMARY:
+- 3–4 lines max
+- Derived ONLY from user experience and job description
+
+SKILLS:
+- Extract ONLY from provided experience/job description
+- 6–12 skills max
+
+EXPERIENCE:
+- ONLY user-provided roles
+- 3–6 bullets per role
+- Each bullet must expand meaning WITHOUT adding new facts
+
+EDUCATION:
+- Only what is provided
+
+PROJECTS:
+- Only what is provided
+
+---
+
+OUTPUT FORMAT (STRICT JSON):
 
 {
   "name": "string",
@@ -30,15 +78,15 @@ Schema:
     "phone": "string",
     "location": "string"
   },
-  "summary": "string (max 3 lines)",
-  "skills": ["string (max 10)"],
+  "summary": "string",
+  "skills": ["string"],
   "experience": [
     {
       "role": "string",
       "company": "string",
       "location": "string",
       "dates": "string",
-      "bullets": ["string (max 4)"]
+      "bullets": ["string"]
     }
   ],
   "education": [
@@ -57,13 +105,9 @@ Schema:
   ]
 }
 
-Rules:
-- Never exceed limits
-- Prefer quality over quantity
-- Remove filler words
-- Be concise and recruiter-friendly
+---
 
-USER INFO:
+USER INPUT:
 Name: ${data.name || ""}
 Title: ${data.title || ""}
 Email: ${data.email || ""}
