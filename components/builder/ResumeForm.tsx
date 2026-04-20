@@ -1,5 +1,7 @@
 "use client";
 
+import GenerateButton from "./GenerateButton";
+
 type Props = {
   jobDescription: string;
   setJobDescription: (v: string) => void;
@@ -137,13 +139,7 @@ export default function ResumeForm({
         <p className="text-sm text-red-500">{error}</p>
       )}
 
-      <button
-        onClick={onGenerate}
-        disabled={loading}
-        className="w-full bg-black text-white py-3 rounded-xl hover:opacity-90 disabled:opacity-50"
-      >
-        {loading ? "Generating..." : "Generate Resume"}
-      </button>
+      <GenerateButton loading={loading} onClick={onGenerate} />
     </div>
   );
 }
