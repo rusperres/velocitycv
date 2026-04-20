@@ -1,8 +1,8 @@
 "use client";
 
-import Input from "@/components/ui/Input";
-import Textarea from "@/components/ui/Textarea";
+import Input from "../ui/Input";
 import GenerateButton from "./GenerateButton";
+import Textarea from "../ui/Textarea";
 
 type Props = {
   jobDescription: string;
