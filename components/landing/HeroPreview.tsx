@@ -60,44 +60,47 @@ useEffect(() => {
   return (
     <div className="w-full flex justify-center">
       {/* outer frame */}
-      <div className="w-full max-w-xl bg-gray-100 p-4 rounded-xl shadow-lg">
+      <div className="w-full max-w-xl bg-[#1F2937] p-2 rounded-xl shadow-2xl border border-[#2A3344]">
 
         {/* document */}
-        <div className="bg-white rounded-lg p-8 text-left border">
+        <div className="bg-[#0B0F19] rounded-lg p-8 text-left border border-[#2A3344]">
 
           {/* label */}
-          <div className="mb-4 text-xs text-gray-400 uppercase tracking-widest">
-            AI Generating Resume...
+          <div className="mb-6 flex items-center gap-2">
+            <span className="flex h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
+            <span className="text-[10px] text-[#3B82F6] font-bold uppercase tracking-widest">
+              AI Tailoring Resume...
+            </span>
           </div>
 
           {/* HEADER */}
-          <div className="border-b pb-4 mb-4">
-            <h3 className="text-xl font-bold">John Doe</h3>
-            <p className="text-sm text-gray-600">
-              Frontend Developer • john@example.com • +63 912 345 6789 • Philippines
+          <div className="border-b border-[#2A3344] pb-6 mb-6">
+            <h3 className="text-2xl font-bold text-[#F9FAFB]">John Doe</h3>
+            <p className="text-sm text-[#9CA3AF] mt-1">
+              Frontend Developer • Philippines
             </p>
           </div>
 
           {/* SUMMARY (typing effect) */}
-          <div className="mb-4">
-            <h4 className="font-semibold text-sm mb-1">Summary</h4>
+          <div className="mb-6">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#3B82F6] mb-3">Professional Summary</h4>
 
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-[#F9FAFB] leading-relaxed">
               {stage >= 1 ? text : ""}
-              {stage < 2 && <span className="animate-pulse">|</span>}
+              {stage < 2 && <span className="inline-block w-1.5 h-4 bg-[#3B82F6] ml-1 animate-pulse"></span>}
             </p>
           </div>
 
           {/* SKILLS */}
           {stage >= 3 && (
-            <div className="mb-4 transition-all duration-500 opacity-100">
-              <h4 className="font-semibold text-sm mb-1">Skills</h4>
+            <div className="mb-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#3B82F6] mb-3">Core Skills</h4>
 
               <div className="flex flex-wrap gap-2">
                 {content.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="text-xs border rounded-full px-2 py-1 bg-gray-50"
+                    className="text-[10px] font-bold border border-[#2A3344] rounded-md px-2 py-1 bg-[#111827] text-[#F9FAFB]"
                   >
                     {skill}
                   </span>
@@ -108,10 +111,10 @@ useEffect(() => {
 
           {/* EXPERIENCE */}
           {stage >= 4 && (
-            <div className="mb-4 transition-all duration-500 opacity-100">
-              <h4 className="font-semibold text-sm mb-1">Experience</h4>
+            <div className="mb-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#3B82F6] mb-3">Work Experience</h4>
 
-              <div className="text-sm text-gray-700 whitespace-pre-line">
+              <div className="text-sm text-[#F9FAFB] whitespace-pre-line leading-relaxed">
                 {content.experience}
               </div>
             </div>

@@ -4,17 +4,27 @@
 @tailwind utilities;
 
 /* =========================
-   Base Styles
+   Dark SaaS Design System
 ========================= */
+
+:root {
+  --bg: #0b0f19;
+  --surface-primary: #111827;
+  --surface-elevated: #1f2937;
+  --border: #2a3344;
+  --text-primary: #f9fafb;
+  --text-muted: #9ca3af;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+}
 
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI,
-    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-  background-color: #f9fafb;
-  color: #111827;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  /* Inter is applied via Next.js Font Optimization in layout.tsx */
 }
 
 /* Smooth scrolling */
@@ -39,33 +49,20 @@ textarea {
    Custom Utility Enhancements
 ========================= */
 
-/* Soft card style (useful for SaaS UI) */
-.card {
-  @apply bg-white border rounded-2xl shadow-sm;
+/* Soft card style */
+.card-base {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
-/* Primary button */
-.btn-primary {
-  @apply bg-black text-white px-4 py-2 rounded-xl hover:opacity-90 transition;
-}
-
-/* Secondary button */
-.btn-secondary {
-  @apply border px-4 py-2 rounded-xl hover:bg-gray-100 transition;
-}
-
-/* Page container */
-.container-page {
-  @apply max-w-6xl mx-auto px-6;
-}
-
-/* Section spacing */
-.section {
-  @apply py-20;
+/* Primary focus ring */
+.focus-ring {
+  @apply focus:ring-2 focus:ring-blue-500 focus:border-transparent;
 }
 
 /* =========================
-   Loading animation helper
+   Animations
 ========================= */
 
 @keyframes pulse-soft {

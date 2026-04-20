@@ -3,36 +3,40 @@ import Card from "../ui/Card";
 export default function Features() {
   const features = [
     {
-      title: "AI Resume Builder",
-      desc: "Generate professional resumes instantly using Gemini AI.",
+      title: "AI Analysis",
+      desc: "Our Gemini-powered engine extracts key achievements from your raw experience.",
+      icon: "🧠",
     },
     {
-      title: "ATS Optimization",
-      desc: "Beat applicant tracking systems with keyword-rich formatting.",
+      title: "ATS-Ready Format",
+      desc: "Every resume is structured to bypass automated filtering systems.",
+      icon: "🚀",
     },
     {
-      title: "Job Tailoring",
-      desc: "Customize your resume for every job in seconds.",
+      title: "One-Click PDF",
+      desc: "Instant professional formatting. No more fighting with Microsoft Word margins.",
+      icon: "📄",
     },
   ];
 
   return (
-    <section id="features" className="px-8 py-20 bg-gray-50">
-      <div className="max-w-5xl mx-auto text-center">
-        <h3 className="text-3xl font-bold">Why VelocityCV?</h3>
+    <section className="px-8 py-24 bg-transparent">
+      <div className="max-w-6xl mx-auto text-center">
+        <h3 className="text-3xl font-extrabold text-[#F9FAFB]">Why VelocityCV?</h3>
 
-        <p className="mt-2 text-gray-600">
-          Everything you need to land interviews faster.
+        <p className="mt-3 text-lg text-[#9CA3AF] max-w-2xl mx-auto">
+          Built by developers, for professionals. Everything you need to beat the job market.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
+        <div className="grid md:grid-cols-3 gap-8 mt-16">
           {features.map((f) => (
             <Card
               key={f.title}
-              className="text-left"
+              className="text-left border-[#2A3344] hover:border-[#3B82F6]/50 transition-colors group"
             >
-              <h4 className="font-semibold">{f.title}</h4>
-              <p className="text-sm text-gray-600 mt-2">{f.desc}</p>
+              <div className="text-3xl mb-4 grayscale group-hover:grayscale-0 transition-all">{f.icon}</div>
+              <h4 className="font-bold text-[#F9FAFB] text-lg">{f.title}</h4>
+              <p className="text-sm text-[#9CA3AF] mt-3 leading-relaxed">{f.desc}</p>
             </Card>
           ))}
         </div>

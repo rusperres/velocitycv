@@ -1,77 +1,85 @@
 import Link from "next/link";
 import HeroPreview from "./HeroPreview";
+import Button from "../ui/Button";
 
 export default function Hero() {
   return (
     <section className="max-w-6xl mx-auto px-8 py-24">
 
       {/* TOP TEXT */}
-      <div className="text-center">
-        <h2 className="text-5xl font-bold leading-tight">
-          Build a Job-Winning Resume in Seconds with AI
+      <div className="text-center max-w-3xl mx-auto">
+        <h2 className="text-5xl font-extrabold leading-tight text-[#F9FAFB] tracking-tight">
+          Build a Job-Winning Resume <span className="text-[#3B82F6]">in Seconds</span> with AI
         </h2>
 
-        <p className="mt-6 text-lg text-gray-600">
-          Turn your experience into an ATS-optimized resume using Gemini AI.
+        <p className="mt-6 text-lg text-[#9CA3AF]">
+          Turn your experience into an ATS-optimized resume using Gemini AI. 
+          Stop struggling with formatting and start landing interviews.
         </p>
 
-        <div className="mt-8 flex justify-center gap-4">
-          <Link
-            href="/builder"
-            className="px-6 py-3 bg-black text-white rounded-xl hover:opacity-90"
-          >
-            Start Free
+        <div className="mt-10 flex justify-center gap-4">
+          <Link href="/builder">
+            <Button className="px-8 py-4 text-base">
+              Get Started Free
+            </Button>
           </Link>
 
-          <a
-            href="#features"
-            className="px-6 py-3 border rounded-xl hover:bg-gray-100"
-          >
-            Learn More
+          <a href="#features">
+            <Button variant="secondary" className="px-8 py-4 text-base">
+              See How It Works
+            </Button>
           </a>
         </div>
       </div>
 
       {/* SPLIT DEMO */}
-      <div className="mt-16 grid md:grid-cols-2 gap-8 items-stretch">
+      <div className="mt-20 grid md:grid-cols-2 gap-8 items-stretch">
 
         {/* LEFT SIDE - RAW INPUT */}
-        <div className="bg-gray-50 border rounded-2xl p-6">
-          <h3 className="text-xs uppercase tracking-widest text-gray-500 mb-4">
-            Raw Experience
+        <div className="bg-[#111827] border border-[#2A3344] rounded-[24px] p-8">
+          <h3 className="text-xs uppercase tracking-widest text-[#3B82F6] font-bold mb-6">
+            Raw Input
           </h3>
 
-          <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
-            <p>
-              I worked at a tech company building web apps using React and Next.js.
-            </p>
+          <div className="space-y-6 text-sm text-[#9CA3AF] leading-relaxed">
+            <div className="p-4 bg-[#1F2937] rounded-[12px] border border-[#2A3344]/50">
+              <p>
+                "I worked at a tech company building web apps using React and Next.js. 
+                Helped improve performance and worked with backend APIs."
+              </p>
+            </div>
 
-            <p>
-              Helped improve performance and worked with backend APIs.
-            </p>
-
-            <p>
-              Studied Computer Science at Cebu Institute of Technology.
-            </p>
+            <div className="p-4 bg-[#1F2937] rounded-[12px] border border-[#2A3344]/50">
+              <p>
+                "Studied Computer Science at Cebu Institute of Technology. 
+                Graduated in 2022."
+              </p>
+            </div>
           </div>
 
-          {/* subtle hint */}
-          <div className="mt-6 text-xs text-gray-400">
-            → messy input, no structure, hard to read
+          <div className="mt-8 flex items-center gap-2 text-xs text-[#4B5563]">
+            <span className="flex h-2 w-2 rounded-full bg-red-500"></span>
+            Messy input, no structure, hard for recruiters to scan.
           </div>
         </div>
 
         {/* RIGHT SIDE - AI OUTPUT */}
-        <div className="bg-white border rounded-2xl p-6 shadow-sm">
-          <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-4">
-            AI-Generated Resume
+        <div className="bg-[#111827] border border-[#3B82F6]/30 rounded-[24px] p-8 shadow-2xl shadow-blue-500/5 relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4">
+            <span className="bg-[#3B82F6] text-white text-[10px] uppercase font-bold px-2 py-1 rounded-full">
+              AI Optimized
+            </span>
+          </div>
+
+          <h3 className="text-xs uppercase tracking-widest text-[#9CA3AF] mb-6">
+            Recruiter-Ready Output
           </h3>
 
           <HeroPreview />
 
-          {/* subtle hint */}
-          <div className="mt-4 text-xs text-gray-400 text-center">
-            polished, ATS-optimized, recruiter-ready
+          <div className="mt-6 flex items-center gap-2 text-xs text-[#3B82F6]">
+            <span className="flex h-2 w-2 rounded-full bg-green-500"></span>
+            Polished, structured, and optimized for ATS systems.
           </div>
         </div>
 

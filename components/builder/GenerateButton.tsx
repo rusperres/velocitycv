@@ -10,9 +10,16 @@ export default function GenerateButton({ loading, onClick }: Props) {
     <Button
       onClick={onClick}
       disabled={loading}
-      className="w-full bg-black text-white py-3 rounded-xl hover:opacity-90 disabled:opacity-50"
+      className="w-full py-4 text-base font-bold tracking-tight shadow-xl shadow-blue-500/20 active:scale-95 transition-all"
     >
-      {loading ? "Generating..." : "Generate Resume"}
+      {loading ? (
+        <span className="flex items-center justify-center gap-2">
+          <span className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          Tailoring Resume...
+        </span>
+      ) : (
+        "Generate Resume →"
+      )}
     </Button>
   );
 }

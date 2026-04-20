@@ -55,81 +55,104 @@ export default function ResumeForm({
   onGenerate,
 }: Props) {
   return (
-    <Card className="space-y-4">
-      <h2 className="font-semibold text-lg">Input</h2>
+    <Card className="space-y-6 border-[#2A3344] bg-[#111827] shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between mb-2">
+        <h2 className="font-bold text-xl text-[#F9FAFB]">Resume Information</h2>
+        <span className="text-[10px] uppercase tracking-widest text-[#3B82F6] font-bold px-2 py-1 bg-[#3B82F6]/10 rounded">
+          Gemini 1.5 Flash
+        </span>
+      </div>
 
       {/* Job Description */}
       <Textarea
         label="Job Description"
         value={jobDescription}
         onChange={(e) => setJobDescription(e.target.value)}
-        placeholder="Paste job description here..."
-        rows={8}
+        placeholder="Paste the job description here to tailor your resume..."
+        rows={6}
+        className="min-h-[120px]"
       />
 
-      {/* Basic Info */}
-      <div className="space-y-2">
+      {/* Basic Info Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Input
-          placeholder="Full Name"
+          label="Full Name"
+          placeholder="e.g. John Doe"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
 
         <Input
-          placeholder="Job Title (e.g. Frontend Developer)"
+          label="Desired Title"
+          placeholder="e.g. Senior Frontend Developer"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
 
         <Input
-          placeholder="Email"
+          label="Email Address"
+          placeholder="john@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <Input
-          placeholder="Phone"
+          label="Phone Number"
+          placeholder="+63 912 345 6789"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
         />
 
         <Input
-          placeholder="Location"
+          label="Location"
+          placeholder="City, Country"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
         />
 
         <Textarea
-          placeholder="Education"
+          label="Education"
+          placeholder="e.g. BS Computer Science, University Name"
           value={education}
           onChange={(e) => setEducation(e.target.value)}
-          rows={3}
-        />
-
-        <Textarea
-          placeholder="Projects (optional)"
-          value={projects}
-          onChange={(e) => setProjects(e.target.value)}
-          rows={3}
+          rows={2}
         />
       </div>
 
-      {/* Experience */}
       <Textarea
-        label="Your Experience"
-        value={experience}
-        onChange={(e) => setExperience(e.target.value)}
-        placeholder="Describe your experience..."
-        rows={8}
+        label="Key Projects"
+        placeholder="Describe 1-2 major projects (optional)..."
+        value={projects}
+        onChange={(e) => setProjects(e.target.value)}
+        rows={3}
       />
 
-      {/* Error */}
+      {/* Experience */}
+      <Textarea
+        label="Work Experience"
+        value={experience}
+        onChange={(e) => setExperience(e.target.value)}
+        placeholder="Paste your raw work experience or bullet points here..."
+        rows={6}
+        className="min-h-[120px]"
+      />
+
+      {/* Error Output */}
       {error && (
-        <p className="text-sm text-red-500">{error}</p>
+        <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg">
+          <p className="text-sm text-red-500 flex items-center gap-2">
+            <span className="font-bold">Error:</span> {error}
+          </p>
+        </div>
       )}
 
-      {/* Generate Button */}
-      <GenerateButton loading={loading} onClick={onGenerate} />
+      {/* Action Area */}
+      <div className="pt-4 border-t border-[#2A3344]">
+        <GenerateButton loading={loading} onClick={onGenerate} />
+        <p className="mt-4 text-[10px] text-center text-[#4B5563]">
+          By clicking generate, you agree to our Terms of Service.
+        </p>
+      </div>
     </Card>
   );
 }
