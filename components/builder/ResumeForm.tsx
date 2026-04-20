@@ -1,5 +1,7 @@
 "use client";
 
+import Input from "@/components/ui/Input";
+import Textarea from "@/components/ui/Textarea";
 import GenerateButton from "./GenerateButton";
 
 type Props = {
@@ -55,90 +57,77 @@ export default function ResumeForm({
     <div className="bg-white border rounded-2xl p-6 space-y-4 shadow-sm">
       <h2 className="font-semibold text-lg">Input</h2>
 
-      {/* Job description */}
-      <div>
-        <label className="text-sm text-gray-600">
-          Job Description
-        </label>
+      {/* Job Description */}
+      <Textarea
+        label="Job Description"
+        value={jobDescription}
+        onChange={(e) => setJobDescription(e.target.value)}
+        placeholder="Paste job description here..."
+        rows={8}
+      />
 
-        <textarea
-          value={jobDescription}
-          onChange={(e) => setJobDescription(e.target.value)}
-          className="w-full mt-1 h-40 border rounded-lg p-3 text-sm"
-          placeholder="Paste job description here..."
-        />
-      </div>
-
-      {/* Basic info */}
+      {/* Basic Info */}
       <div className="space-y-2">
-        <input
+        <Input
           placeholder="Full Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full border rounded-lg p-2"
         />
 
-        <input
+        <Input
           placeholder="Job Title (e.g. Frontend Developer)"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full border rounded-lg p-2"
         />
 
-        <input
+        <Input
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full border rounded-lg p-2"
         />
 
-        <input
+        <Input
           placeholder="Phone"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full border rounded-lg p-2"
         />
 
-        <input
+        <Input
           placeholder="Location"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          className="w-full border rounded-lg p-2"
         />
 
-        <textarea
+        <Textarea
           placeholder="Education"
           value={education}
           onChange={(e) => setEducation(e.target.value)}
-          className="w-full border rounded-lg p-2"
+          rows={3}
         />
 
-        <textarea
+        <Textarea
           placeholder="Projects (optional)"
           value={projects}
           onChange={(e) => setProjects(e.target.value)}
-          className="w-full border rounded-lg p-2"
+          rows={3}
         />
       </div>
 
       {/* Experience */}
-      <div>
-        <label className="text-sm text-gray-600">
-          Your Experience
-        </label>
+      <Textarea
+        label="Your Experience"
+        value={experience}
+        onChange={(e) => setExperience(e.target.value)}
+        placeholder="Describe your experience..."
+        rows={8}
+      />
 
-        <textarea
-          value={experience}
-          onChange={(e) => setExperience(e.target.value)}
-          className="w-full mt-1 h-40 border rounded-lg p-3 text-sm"
-          placeholder="Describe your experience..."
-        />
-      </div>
-
+      {/* Error */}
       {error && (
         <p className="text-sm text-red-500">{error}</p>
       )}
 
+      {/* Generate Button */}
       <GenerateButton loading={loading} onClick={onGenerate} />
     </div>
   );
